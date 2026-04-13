@@ -1,0 +1,964 @@
+:root {
+    --nav-height: 70px;
+
+    --bg-blue: #e0f0ff;
+    --card-bg: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --primary-blue: #3b82f6;
+    --border-radius: 20px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    background-color: var(--bg-blue);
+    color: var(--text-main);
+    padding: 20px;
+}
+
+/* --- HEADER E NAVBAR (Separados e Distribuídos) --- */
+.top-nav-container {
+    max-width: 1200px;
+    margin: 0 auto 30px auto;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+/* Estilização específica para o Logo e Container interno */
+.nav-container {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+    margin-right: 20px;
+    /* Espaço entre o logo e os links */
+    height: 100%;
+}
+
+.nav-logo img {
+    /* O logo ocupará 70% da altura da barra, mantendo um respiro */
+    max-height: calc(var(--nav-height) * 0.7);
+    width: auto;
+    display: block;
+}
+
+/* Ajuste nos links para não encavalar com o logo */
+.nav-links {
+    flex-grow: 1;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 20px 15px;
+}
+
+.search-pill {
+    background: var(--card-bg);
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+    flex-shrink: 0;
+
+    /* Aumentamos aqui para o texto caber */
+    width: 280px;
+    height: var(--nav-height);
+}
+
+.search-pill input {
+    border: none;
+    outline: none;
+    background: transparent;
+    width: 100%;
+    /* Diminuímos levemente a fonte para dar mais elegância */
+    font-size: 0.95rem;
+    color: var(--text-main);
+}
+
+/* Dica extra: Ajusta a cor do placeholder para não brigar com o ícone */
+.search-pill input::placeholder {
+    color: #888;
+    font-weight: 400;
+}
+
+/* --- LÓGICA DO MENU HAMBÚRGUER --- */
+
+/* Esconde o checkbox e o ícone por padrão (Desktop) */
+.menu-checkbox,
+.menu-icon {
+    display: none;
+}
+
+@media (max-width: 850px) {
+
+    /* Exibe o ícone do hambúrguer */
+    .menu-icon {
+        display: flex;
+        flex-direction: row;
+        gap: 5px;
+        cursor: pointer;
+        z-index: 100;
+    }
+
+    .menu-icon span {
+        width: 25px;
+        height: 3px;
+        background-color: var(--text-main);
+        border-radius: 2px;
+        transition: 0.3s;
+    }
+
+    /* Estilização dos Links no Mobile (Menu Escondido) */
+    .nav-links {
+        /* Garante que ela não tenha uma altura mínima exagerada */
+        min-height: auto !important;
+        display: none;
+        /* Esconde os links por padrão no mobile */
+        position: absolute;
+        top: 70px;
+        /* Ajuste conforme a altura da sua nav */
+        left: 0;
+        width: 100%;
+        background: var(--card-bg);
+        flex-direction: rop;
+        padding: 8px 15px !important;
+        gap: 10px !important;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+        border-radius: 20px 20px 20px 20px !important;
+        z-index: 99;
+        text-align: center;
+    }
+
+    /* QUANDO O CHECKBOX FOR MARCADO, MOSTRA O MENU */
+    .menu-checkbox:checked~.nav-links {
+        display: flex;
+    }
+
+    /* ANIMAÇÃO OPCIONAL: Transforma o hambúrguer em 'X' quando aberto */
+    .menu-checkbox:checked+.menu-icon span:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+
+    .menu-checkbox:checked+.menu-icon span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-checkbox:checked+.menu-icon span:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+
+    /* Esconde o input original */
+    .menu-checkbox {
+        display: none;
+    }
+
+    .navbar-main {
+        position: relative;
+        /* Necessário para posicionar o menu suspenso */
+    }
+}
+
+/* NAVBAR PRINCIPAL */
+.navbar-main {
+    background: var(--card-bg);
+    padding: 0 30px;
+    border-radius: 35px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+
+    /* Usa a variável para controlar a altura */
+    height: var(--nav-height);
+}
+
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+    transition: color 0.3s;
+}
+
+.nav-links a.active,
+.nav-links a:hover {
+    color: var(--primary-blue);
+}
+
+/* --- FUNDO NO ÍCONE DE AR --- */
+
+/* 1. O círculo do emoji */
+.smile-icon {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px auto;
+    font-size: 4rem;
+    transition: background-color 0.5s ease;
+}
+
+/* Texto logo abaixo do emoji */
+.status-label {
+    font-weight: 800;
+    /* Deixa a letra bem "gordinha"/negrito */
+    font-size: 0.9rem;
+    /* Um tamanho equilibrado, nem tão grande nem tão pequeno */
+    text-transform: uppercase;
+    /* Opcional: deixa tudo em maiúsculo como na imagem */
+    color: #333;
+    /* Uma cor cinza escura para leitura */
+}
+
+/* Classes de estado para o fundo */
+/* Classes que o JS vai alternar no id="status-card-bg" */
+.bg-boa { background-color: #22c55e; color: white; }
+.bg-moderada { background-color: #eab308; color: white; }
+.bg-ruim { background-color: #f97316; color: white; }
+.bg-pessima { background-color: #ef4444; color: white; }
+
+/* Garantir que o card do emoji tenha altura para o novo círculo */
+.healthy-air-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* --- DASHBOARD LAYOUT --- */
+.dashboard {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.card {
+    background: var(--card-bg);
+    border-radius: var(--border-radius);
+    padding: 25px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+}
+
+h3 {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+/* PAGE HEADER */
+.page-header h1 {
+    font-size: 2rem;
+}
+
+.page-header .highlight {
+    color: var(--primary-blue);
+}
+
+.breadcrumbs {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.timestamp {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* TOP CARDS */
+.top-cards {
+    display: grid;
+    grid-template-columns: 2.5fr 1fr;
+    gap: 20px;
+}
+
+.weather-hero-card {
+    background: linear-gradient(to right, #22c55e, #16a34a);
+    color: #ffffff;
+    /* Branco em hexadecimal - resolve 99% dos avisos */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+/* HERO DINÂMICO */
+.hero-boa {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+}
+
+.hero-moderada {
+    background: linear-gradient(135deg, #eab308, #ca8a04);
+}
+
+.hero-ruim {
+    background: linear-gradient(135deg, #f97316, #ea580c);
+}
+
+.hero-muito-ruim {
+    background: linear-gradient(135deg, #ef4444, #b91c1c);
+}
+
+.hero-pessima {
+    background: linear-gradient(135deg, #7e22ce, #581c87);
+}
+
+.aqi-badge {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 5px 15px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    margin-bottom: 15px;
+    display: inline-block;
+}
+
+.status-title {
+    font-size: 3rem;
+}
+
+.hero-temp h1 {
+    font-size: 5rem;
+    line-height: 1;
+}
+
+.temp-details {
+    display: flex;
+    gap: 15px;
+    font-size: 1rem;
+    margin-top: 5px;
+}
+
+
+
+
+/* HOURLY PREVISÃO */
+.hourly-grid {
+    display: flex;
+    justify-content: space-between;
+    text-align: center;
+}
+
+.hour-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 0.85rem;
+}
+
+/* --- GRID INFERIOR (3 COLUNAS) --- */
+.bottom-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1.2fr 0.8fr;
+    gap: 20px;
+}
+
+.pollutants-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.p-value {
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.p-name,
+.p-desc {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.middle-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.middle-column .card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.legend-bar {
+    display: flex;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.legend-bar div {
+    flex: 1;
+    padding: 12px 5px;
+    color: white;
+    font-size: 0.7rem;
+    font-weight: bold;
+    text-align: center;
+}
+/* =========================
+   LEGENDA AQI
+========================= */
+.legend-card {
+    margin-bottom: 20px;
+}
+
+.legend-bar {
+    display: flex;
+    height: 40px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 10px;
+    font-size: 12px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.legend-bar div {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* CORES */
+.l-boa {
+    background: #22c55e;
+    color: white;
+}
+
+.l-moderada {
+    background: #eab308;
+    color: black;
+}
+
+.l-ruim {
+    background: #f97316;
+    color: white;
+}
+
+.l-muitoruim {
+    background: #ef4444;
+    color: white;
+}
+
+.l-pessima {
+    background: #7e22ce;
+    color: white;
+}
+
+
+
+.rec-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.rec-icon {
+    font-size: 1.5rem;
+    background: #f0fdf4;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+/* --- PREVISÃO DIÁRIA (Correção de Alinhamento) --- */
+.daily-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.forecast-item {
+    display: flex;
+    align-items: center;
+}
+
+.js-day {
+    flex: 1;
+    text-align: left;
+}
+
+.js-temp {
+    flex: 1;
+    text-align: right;
+}
+
+/* só o ícone */
+.forecast-item span:nth-of-type(2) {
+    width: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* FOOTER */
+.footer {
+    background: var(--card-bg);
+    max-width: 1200px;
+    margin: 30px auto 0 auto;
+    padding: 20px;
+    border-radius: 20px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* BASE */
+.recommendations-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* ITEM */
+.rec-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    transition: 0.25s ease;
+}
+
+/* ÍCONE */
+.rec-icon {
+    font-size: 1.2rem;
+}
+
+/* 🟢 BOA */
+.rec-green .rec-item {
+    background: rgba(0, 200, 100, 0.12);
+    color: #1b7f4b;
+}
+
+/* 🟡 MODERADA */
+.rec-yellow .rec-item {
+    background: rgba(255, 200, 0, 0.15);
+    color: #8a6a00;
+}
+
+/* 🟠 RUIM */
+.rec-orange .rec-item {
+    background: rgba(255, 140, 0, 0.15);
+    color: #9a4b00;
+}
+
+/* 🔴 MUITO RUIM */
+.rec-red .rec-item {
+    background: rgba(255, 60, 60, 0.12);
+    color: #8a1f1f;
+}
+
+/* 🟣 PÉSSIMO */
+.rec-purple .rec-item {
+    background: rgba(160, 60, 255, 0.12);
+    color: #5a1a8a;
+}
+
+
+/* --- RESPONSIVIDADE --- */
+
+/* Ajustes para Tablets (telas menores que 1024px) */
+@media (max-width: 1024px) {
+
+    .top-cards,
+    .bottom-grid {
+        grid-template-columns: 1fr;
+        /* Transforma as colunas em linhas únicas */
+    }
+
+    .top-nav-container {
+        flex-direction: column;
+        /* Busca em cima, navbar embaixo */
+        align-items: stretch;
+    }
+
+    .search-pill {
+        width: 100%;
+        /* Busca ocupa a largura toda no tablet/celular */
+    }
+}
+
+/* --- ESTILIZAÇÃO DOS CARDS DE CONTEÚDO (Páginas Internas) --- */
+
+/* Container principal do card */
+.content-section {
+     display: flex;
+    align-items: stretch; /* garante mesma altura */
+    /* Essencial para o texto e imagem terem a mesma altura */
+    min-height: 500px;
+    /* Define uma altura mínima fixa para o conteúdo */
+    padding: 40px 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    width: 100%;
+}
+
+
+
+
+.text-content h2 {
+    /* Aumenta a fonte do título */
+    font-size: 3rem;
+
+    /* Espaçamento maior entre o título e o texto (Margem inferior) */
+    margin-bottom: 50px;
+
+    color: #666666; /* cinza médio */
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.text-content p {
+    /* Aumenta a fonte do corpo do texto */
+    font-size: 1.3rem;
+
+
+    /* Aumenta o espaçamento entre as linhas (entrelinha) */
+    line-height: 2;
+
+    color: var(--text-muted);
+    text-align: justify;
+    /* Opcional: mantém o texto alinhado nas duas margens */
+}
+
+/* Ajuste de responsividade para não quebrar em telas pequenas */
+@media (max-width: 850px) {
+
+    /* O container pai deve ser um Grid para permitir o alinhamento perfeito */
+    .nav-container {
+        display: grid !important;
+        grid-template-columns: 1fr auto 1fr;
+        /* Esquerda, Centro, Direita */
+        align-items: center;
+        width: 100%;
+        padding: 0 15px;
+        height: var(--nav-height);
+    }
+
+    @media (max-width: 850px) {
+
+        /* 1. Faz o container empilhar e remove a altura mínima fixa */
+        .content-section {
+            flex-direction: column !important;
+            min-height: auto !important;
+            gap: 20px;
+        }
+
+        /* 2. Ajuste do Box da Imagem */
+        .image-box {
+            height: clamp(160px, 35vw, 220px);
+            width: 100%;
+            flex: none;
+            order: -1;
+            /* Mantém a imagem no topo */
+            margin-bottom: 10px;
+            overflow: hidden;
+            border-radius: 15px;
+        }
+
+        /* 3. Ajuste da Imagem em si */
+        .image-box img {
+            width: 100%;
+            /* 'height: auto' impede que a imagem seja "esmagada" ou cortada */
+            height: auto !important;
+
+            /* 'object-fit: scale-down' garante que ela caiba inteira sem cortes */
+            object-fit: scale-down;
+
+            /* Mantém as bordas arredondadas que você solicitou */
+            border-radius: var(--border-radius);
+            display: block;
+        }
+
+        /* 4. Garante que o texto ocupe o espaço correto abaixo */
+        .text-content {
+            width: 100%;
+            text-align: left;
+        }
+    }
+
+    /* ESTILIZAÇÃO DO ÍCONE (As 3 linhas) */
+    .menu-icon {
+        display: flex !important;
+        flex-direction: column !important;
+        /* FORÇA UMA EMBAIXO DA OUTRA */
+        gap: 4px;
+        /* Espaço entre as linhas */
+        width: 30px;
+        cursor: pointer;
+        grid-column: 1;
+        /* Fixa na primeira coluna (esquerda) */
+        justify-self: start;
+        /* Alinha à esquerda */
+    }
+
+    .menu-icon span {
+        display: block;
+        width: 25px;
+        height: 3px;
+        background-color: #1e293b;
+        /* Cor das linhas */
+        border-radius: 2px;
+    }
+
+    /* LOGO CENTRALIZADO */
+    .nav-logo {
+        grid-column: 2;
+        /* Fixa na coluna central */
+        justify-self: center;
+        /* Centraliza no meio da barra */
+        margin: 0 !important;
+    }
+
+    /* Links que aparecem ao clicar (Menu aberto) */
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        flex-direction: row;
+        /* Itens lado a lado dentro do menu aberto */
+        flex-wrap: wrap;
+        justify-content: center;
+        background: white;
+        padding: 15px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        z-index: 100;
+    }
+
+    .menu-checkbox:checked~.nav-links {
+        display: flex;
+    }
+
+    /* Espaçador invisível na direita para equilibrar o Grid */
+    .nav-spacer {
+        grid-column: 3;
+        display: block;
+    }
+}
+
+.pollutant-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 10px;
+    }
+
+.pollutants div {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+
+.pollutants span {
+    font-size: 0.85rem;
+    color: #666;
+    }
+
+.pollutants strong {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #111;
+    }
+
+.pollutant-fullname {
+    display: block;
+    font-size: 0.7rem;
+    color: #777;
+    margin-top: 2px;
+    line-height: 1;
+    }
+
+/* Ajustes para Celulares (telas menores que 768px) */
+@media (max-width: 768px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .navbar-main {
+        height: auto;
+        padding: 15px;
+    }
+
+    .nav-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .nav-links a {
+        font-size: 0.75rem;
+        margin: 0 5px;
+    }
+
+    .weather-hero-card {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+
+    .hero-temp h1 {
+        font-size: 3.5rem;
+    }
+
+    .hourly-grid {
+        overflow-x: auto;
+        justify-content: flex-start;
+        gap: 20px;
+        padding-bottom: 10px;
+    }
+
+    .hour-item {
+        min-width: 60px;
+    }
+
+    .pollutants-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page-header h1 {
+        font-size: 1.5rem;
+    }
+
+}
+  /* Ajuste específico para que fiquem do mesmo tamanho no Mobile */
+/* =========================
+   CONTENT SECTION (CORRIGIDO)
+========================= */
+
+.content-section {
+    display: flex;
+    align-items: stretch;
+    gap: 24px;
+    flex-direction: column;
+
+    min-height: 500px;
+    width: 100%;
+    padding: 40px 0 !important;
+
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+
+    position: relative;
+    overflow: hidden; /* 🔥 impede qualquer invasão da imagem no texto */
+}
+
+/* Lógica de posição */
+.img-right {
+    flex-direction: row;
+}
+
+.img-left {
+    flex-direction: row-reverse;
+}
+
+/* =========================
+   IMAGE BOX (CORRIGIDO)
+========================= */
+
+.image-box {
+    flex: 1;
+    display: flex;
+    align-items: stretch;
+    overflow: hidden;
+    border-radius: var(--border-radius);
+    position: relative;
+}
+
+.image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    border-radius: inherit; /* 👈 mantém borda consistente */
+}
+
+/* =========================
+   TEXTO
+========================= */
+
+.text-content {
+    flex: 1.2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0; /* Ajusta o texto para alinhar com a imagem */
+}
+
+
+/* =========================
+   RESPONSIVIDADE (CORRIGIDA)
+========================= */
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .content-section {
+        min-height: auto;
+    }
+}
+
+/* Mobile principal */
+@media (max-width: 768px) {
+
+    .content-section {
+        flex-direction: column !important;
+    }
+
+    /* 🔥 PADRÃO FIXO PARA TODAS AS IMAGENS NO MOBILE */
+    .image-box {
+        width: 100%;
+        height: 260px; /* equilíbrio entre todas as imagens */
+        flex: none;
+        overflow: hidden;
+        border-radius: var(--border-radius);
+    }
+
+    .image-box img {
+        width: 100%;
+        height: 100%;
+
+        object-fit: cover;
+        object-position: center;
+
+        display: block;
+    }
+}
+
+    

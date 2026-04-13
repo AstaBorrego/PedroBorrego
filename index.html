@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Qualidade do Ar - GitNet</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="top-nav-container">
+        <nav class="navbar-main">
+            <div class="nav-container">
+
+                <input type="checkbox" id="menu-toggle" class="menu-checkbox" style="display:none;">
+                <label for="menu-toggle" class="menu-icon" alt="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </label>
+
+                <div class="nav-logo">
+                    <img src="images/logogitnet.png" alt="GitNet Logo">
+                </div>
+
+                <div class="nav-links">
+                    <a href="index.html" class="active">Home</a>
+                    <a href="poluentes.html">Poluentes</a>
+                    <a href="saude.html">Saúde</a>
+                    <a href="planeta.html">Planeta</a>
+                    <a href="melhorar.html">Como Melhorar</a>
+                </div>
+
+                <div class="nav-spacer"></div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="dashboard">
+
+        <!-- 🔍 BUSCA -->
+        <div class="search-pill">
+            <span class="icon">🔍</span>
+            <input type="text" placeholder="Busque uma cidade">
+        </div>
+
+        <!-- 📍 HEADER -->
+        <section class="page-header">
+            <div class="breadcrumbs">MUNDO / BRASIL / SÃO PAULO / GUARULHOS</div>
+            <h1>Qualidade do ar em <span class="highlight" id="cidade-atual">Guarulhos</span></h1>
+            <div class="timestamp">Atualizado agora</div>
+        </section>
+
+        <!-- 🟩 CARDS PRINCIPAIS -->
+        <section class="top-cards">
+
+            <div class="card weather-hero-card">
+                <div class="hero-content">
+                    <div class="aqi-badge">Índice AQI: <span class="js-aqi-value">--</span></div>
+                    <h2 class="status-title js-status-title">Boa</h2>
+                    <p class="pollutant-info">
+                        Principal poluente: <strong class="js-main-pollutant">--</strong>
+                    </p>
+                </div>
+
+                <div class="hero-temp">
+                    <h1 class="js-main-temp">--°C</h1>
+                    <div class="temp-details">
+                        <span>💨 <span class="js-wind">-- km/h</span></span>
+                        <span>💧 <span class="js-humidity">--%</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STATUS -->
+            <div class="card healthy-air-card" id="status-card-bg">
+                <div class="smile-icon" id="emoji-display">🙂</div>
+                <p class="status-label" id="status-text-label">AGUARDANDO DADOS</p>
+            </div>
+
+        </section>
+
+        <!-- ⏱️ PREVISÃO HORÁRIA -->
+        <section class="card hourly-forecast">
+            <h3>PREVISÃO HORÁRIA</h3>
+
+            <div class="hourly-grid">
+
+                <div class="hour-item js-hourly-item">
+                    <span class="js-hour">--:--</span>
+                    <span class="icon">⛅</span>
+                    <span class="js-aqi-hour"></span>
+                </div>
+
+                <div class="hour-item js-hourly-item"><span class="js-hour"></span><span>⛅</span><span
+                        class="js-aqi-hour"></span></div>
+                <div class="hour-item js-hourly-item"><span class="js-hour"></span><span>⛅</span><span
+                        class="js-aqi-hour"></span></div>
+                <div class="hour-item js-hourly-item"><span class="js-hour"></span><span>⛅</span><span
+                        class="js-aqi-hour"></span></div>
+                <div class="hour-item js-hourly-item"><span class="js-hour"></span><span>⛅</span><span
+                        class="js-aqi-hour"></span></div>
+                <div class="hour-item js-hourly-item"><span class="js-hour"></span><span>⛅</span><span
+                        class="js-aqi-hour"></span></div>
+                <div class="hour-item js-hourly-item"><span class="js-hour"></span><span>⛅</span><span
+                        class="js-aqi-hour"></span></div>
+                <div class="hour-item js-hourly-item"><span class="js-hour"></span><span>⛅</span><span
+                        class="js-aqi-hour"></span></div>
+                <div class="hour-item js-hourly-item"><span class="js-hour"></span><span>⛅</span><span
+                        class="js-aqi-hour"></span></div>
+                <div class="hour-item js-hourly-item"><span class="js-hour"></span><span>⛅</span><span
+                        class="js-aqi-hour"></span></div>
+
+            </div>
+        </section>
+
+        <!-- 🔽 PARTE INFERIOR -->
+        <section class="bottom-grid">
+
+            <!-- POLUENTES -->
+            <section class="card pollutants-panel">
+
+                <h3>POLUENTES DO AR</h3>
+
+                <div class="pollutant-grid">
+
+                    <div class="pollutant-card pm25">
+                        <span class="icon">🌫️</span>
+                        <div>
+                            <strong>PM2.5</strong>
+                             <span class="pollutant-fullname">Material particulado fino</span>
+                            <p class="js-pm25">--</p>
+                        </div>
+                    </div>
+
+                    <div class="pollutant-card pm10">
+                        <span class="icon">🌪️</span>
+                        <div>
+                            <strong>PM10</strong>
+                            <span class="pollutant-fullname">Material particulado inalável</span>
+                            <p class="js-pm10">--</p>
+                        </div>
+                    </div>
+
+                    <div class="pollutant-card ozone">
+                        <span class="icon">🌤️</span>
+                        <div>
+                            <strong>O₃ (Ozônio)</strong>
+                            <span class="pollutant-fullname">Ozônio troposférico</span>
+                            <p class="js-o3">--</p>
+                        </div>
+                    </div>
+
+                    <div class="pollutant-card no2">
+                        <span class="icon">🚗</span>
+                        <div>
+                            <strong>NO₂</strong>
+                            <span class="pollutant-fullname">Dióxido de nitrogênio</span>
+                            <p class="js-no2">--</p>
+                        </div>
+                    </div>
+
+                    <div class="pollutant-card so2">
+                        <span class="icon">🏭</span>
+                        <div>
+                            <strong>SO₂</strong>
+                            <span class="pollutant-fullname">Dióxido de enxofre</span>
+                            <p class="js-so2">--</p>
+                        </div>
+                    </div>
+
+                    <div class="pollutant-card co">
+                        <span class="icon">🔥</span>
+                        <div>
+                            <strong>CO</strong>
+                            <span class="pollutant-fullname">Monóxido de carbono</span>
+                            <p class="js-co">--</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- MEIO -->
+            <div class="middle-column">
+
+                <div class="card legend-card">
+                    <h3>LEGENDA DA QUALIDADE DO AR</h3>
+                    <div class="legend-bar">
+                        <div class="l-boa">Boa</div>
+                        <div class="l-moderada">Mod.</div>
+                        <div class="l-ruim">Ruim</div>
+                        <div class="l-muitoruim">M. Ruim</div>
+                        <div class="l-pessima">Péss.</div>
+                    </div>
+                </div>
+
+                <div class="card recommendations-card">
+                    <h3>RECOMENDAÇÕES</h3>
+                    <div id="recommendations-container">
+                        <div class="rec-item">
+                            <span class="rec-icon">🚴</span>
+                            <p>Busque uma cidade</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 📅 PREVISÃO DIÁRIA -->
+            <div class="card daily-card">
+                <h3>PREVISÃO DIÁRIA</h3>
+
+                <ul class="daily-list">
+
+                    <li class="forecast-item">
+                        <span class="js-day">--</span>
+                        <span>☀️</span>
+                        <strong class="js-temp">--°C</strong>
+                    </li>
+
+                    <li class="forecast-item">
+                        <span class="js-day">--</span>
+                        <span>☀️</span>
+                        <strong class="js-temp">--°C</strong>
+                    </li>
+
+                    <li class="forecast-item">
+                        <span class="js-day">--</span>
+                        <span>☀️</span>
+                        <strong class="js-temp">--°C</strong>
+                    </li>
+
+                    <li class="forecast-item">
+                        <span class="js-day">--</span>
+                        <span>☀️</span>
+                        <strong class="js-temp">--°C</strong>
+                    </li>
+
+                    <li class="forecast-item">
+                        <span class="js-day">--</span>
+                        <span>☀️</span>
+                        <strong class="js-temp">--°C</strong>
+                    </li>
+
+                </ul>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-bar">
+            <p>2026 | © GitNet. Todos os direitos reservados</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
